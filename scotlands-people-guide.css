@@ -28,9 +28,9 @@
 .scotlands-guide .record-details > div { padding: .2rem 0 .35rem; border-bottom:1px solid var(--border); }
 .scotlands-guide .record-details h3 { margin-top:1rem; }
 .scotlands-guide .record-details p { margin-bottom:1rem; }
-.scotlands-guide .scots-steps { counter-reset:scots-step; margin:1.7rem 0 2rem; }
-.scotlands-guide .scots-steps > li { counter-increment:scots-step; padding:1.35rem 1.35rem 1.35rem 4rem; background:var(--parchment); border:1px solid var(--border); margin-bottom:1rem; }
-.scotlands-guide .scots-steps > li::before { content:counter(scots-step,decimal-leading-zero); left:1.1rem; top:1.35rem; font-family:var(--font-display); font-size:1.2rem; color:var(--sepia); }
+.scotlands-guide .scots-steps { margin:1.7rem 0 2rem; }
+.scotlands-guide .scots-steps > li { padding:1.35rem; background:var(--parchment); border:1px solid var(--border); margin-bottom:1rem; }
+.scotlands-guide .scots-steps > li::before { content:none; }
 .scotlands-guide .scots-steps h3 { margin:0 0 .6rem; font-size:1.25rem; }
 .scotlands-guide .scots-steps p:last-child { margin:0; }
 .scotlands-guide .scots-screenshot { margin:2.25rem 0 2.6rem; border:1px solid var(--border); background:var(--parchment); }
@@ -64,8 +64,7 @@
  .scotlands-guide .guide-table { font-size:.94rem; }
  .scotlands-guide .guide-table th,.scotlands-guide .guide-table td { padding:.7rem .55rem; overflow-wrap:anywhere; }
  .scotlands-guide .guide-table thead th { font-size:.7rem; }
- .scotlands-guide .scots-steps > li { padding:1.1rem 1rem 1.1rem 3.25rem; }
- .scotlands-guide .scots-steps > li::before { left:.85rem; top:1.1rem; }
+ .scotlands-guide .scots-steps > li { padding:1.1rem 1rem; }
  .scotlands-guide .scots-screenshot-placeholder { min-height:185px; }
 }
 @media print { .scotlands-guide .sidebar-card,.scotlands-guide .guide-contents,.scotlands-guide .scots-help-note { display:none; } .scotlands-guide .content-grid { display:block; } .scotlands-guide .prose { max-width:none; } .scotlands-guide .guide-banner,.scotlands-guide .scots-screenshot,.scotlands-guide tr { break-inside:avoid; } .scotlands-guide .guide-table-wrap { overflow:visible; } .scotlands-guide .guide-banner-important { background:none; } .scotlands-guide .guide-banner-important p,.scotlands-guide .guide-banner-important > strong { color:var(--ink); } }

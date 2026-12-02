@@ -100,7 +100,7 @@
     }
     .gedmatch-status p { margin: 0; }
 
-    .feature-overview {
+    .prose .feature-overview {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 1px;
@@ -108,25 +108,11 @@
       background: var(--border);
       border: 1px solid var(--border);
     }
-    .feature-overview div {
-      display: grid;
-      grid-template-columns: 42px 1fr;
-      gap: 0.9rem;
-      align-items: center;
+    .feature-overview > li {
       padding: 1.15rem;
       background: var(--parchment);
     }
-    .feature-overview span {
-      width: 36px;
-      height: 36px;
-      display: grid;
-      place-items: center;
-      border-radius: 50%;
-      background: var(--ink);
-      color: var(--cream);
-      font-family: var(--font-display);
-      font-weight: 600;
-    }
+    .feature-overview > li::before { content: none; }
     .feature-overview strong {
       font-family: var(--font-display);
       font-size: 1rem;
@@ -134,27 +120,7 @@
       color: var(--ink);
     }
 
-    .feature-heading {
-      display: grid;
-      grid-template-columns: 56px minmax(0, 1fr);
-      gap: 1rem;
-      align-items: center;
-      margin-top: 3.3rem;
-      margin-bottom: 1rem;
-    }
-    .feature-heading .feature-num {
-      width: 52px;
-      height: 52px;
-      display: grid;
-      place-items: center;
-      background: var(--ink);
-      color: var(--gold-light);
-      font-family: var(--display-font);
-      font-family: var(--font-display);
-      font-size: 1.35rem;
-      font-weight: 600;
-    }
-    .feature-heading h2 { margin: 0; }
+    .prose .feature-heading { margin: 3.3rem 0 1rem; }
 
     .feature-verdict {
       margin: 1.35rem 0 1.8rem;
@@ -190,7 +156,7 @@
     }
     .guide-banner p { margin: 0.5rem 0 0; }
 
-    .dna-workflow {
+    .prose .dna-workflow {
       display: grid;
       grid-template-columns: repeat(4, minmax(0, 1fr));
       gap: 1px;
@@ -198,16 +164,8 @@
       background: var(--border);
       border: 1px solid var(--border);
     }
-    .dna-workflow div { background: var(--parchment); padding: 1.1rem; }
-    .dna-workflow span {
-      display: block;
-      font-family: var(--font-ui);
-      font-size: 0.66rem;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: var(--sepia);
-      margin-bottom: 0.35rem;
-    }
+    .dna-workflow > li { background: var(--parchment); padding: 1.1rem; }
+    .dna-workflow > li::before { content: none; }
     .dna-workflow strong { font-family: var(--font-display); color: var(--ink); }
 
     .guide-cta-inline {
@@ -272,8 +230,8 @@
     }
 
     @media (max-width: 760px) {
-      .feature-overview { grid-template-columns: 1fr; }
-      .dna-workflow { grid-template-columns: 1fr; }
+      .prose .feature-overview { grid-template-columns: 1fr; }
+      .prose .dna-workflow { grid-template-columns: 1fr; }
     }
   </style>
 <script crossorigin="anonymous" src="https://kit.fontawesome.com/dbc42a0490.js"></script>
@@ -318,34 +276,28 @@
 <p class="lead">GEDmatch is useful when you want to compare DNA results outside the company where a test was taken, though the old interface could be hard to learn. The redesigned site reorganises the same core comparison work around a cleaner set of menus, search tools and project-management features.</p>
 <p>The DNA comparisons themselves will feel familiar to existing users. The bigger change is the route between them: finding a tool, carrying a group of kits into another analysis and keeping notes or folders attached to an active project now takes fewer steps.</p>
 <h2>The changes I would notice first</h2>
-<div aria-label="Top seven features in the new GEDmatch interface" class="feature-overview">
-<div><span>1</span><strong>My Clipboard for carrying matches between tools</strong></div>
-<div><span>2</span><strong>A redesigned One-to-Many match list</strong></div>
-<div><span>3</span><strong>A searchable catalogue of GEDmatch tools</strong></div>
-<div><span>4</span><strong>DNA kits and family-tree data in one place</strong></div>
-<div><span>5</span><strong>Folders, column controls, search and sorting</strong></div>
-<div><span>6</span><strong>One combined One-to-One comparison</strong></div>
-<div><span>7</span><strong>Optional user profiles</strong></div>
-</div>
+<ul aria-label="Key features in the new GEDmatch interface" class="feature-overview" role="list">
+<li><strong>My Clipboard for carrying matches between tools</strong></li>
+<li><strong>A redesigned One-to-Many match list</strong></li>
+<li><strong>A searchable catalogue of GEDmatch tools</strong></li>
+<li><strong>DNA kits and family-tree data in one place</strong></li>
+<li><strong>Folders, column controls, search and sorting</strong></li>
+<li><strong>One combined One-to-One comparison</strong></li>
+<li><strong>Optional user profiles</strong></li>
+</ul>
 <figure class="guide-screenshot">
 <a href="img/gedmatch-new-dashboard.jpg" rel="noopener" target="_blank">
 <img alt="GEDmatch DNA Dashboard in the redesigned 2026 interface showing the navigation menu, DNA Kits, GEDCOMs, Notebook and Tag Groups" decoding="async" loading="lazy" src="img/gedmatch-new-dashboard.jpg"/>
 </a>
 <figcaption>The redesigned GEDmatch dashboard brings kits, GEDCOMs, notes, tag groups and the main analysis sections into a much clearer workspace. <span class="screenshot-note">Select the image to view it at full size.</span></figcaption>
 </figure>
-<div class="feature-heading">
-<div class="feature-num">1</div>
-<h2>My Clipboard makes repeated kit work easier</h2>
-</div>
+<h2 class="feature-heading">My Clipboard makes repeated kit work easier</h2>
 <p>My Clipboard is the feature I expect to use most often in day-to-day DNA research.</p>
 <p>Multi-Kit Analysis often involves the same set of kit numbers across several comparisons. My Clipboard lets you collect those kits once and carry the group into other tools, cutting out repeated copying and pasting.</p>
 <p>This is especially useful when several matches appear to descend from the same ancestral couple. You can keep the relevant kits together, move them into another comparison and continue the analysis without rebuilding the group each time.</p>
 <div class="feature-verdict"><strong>Why I like it:</strong> it turns GEDmatch from a collection of separate tools into something closer to a connected research workspace.</div>
 <!-- Optional future image: a My Clipboard screenshot could be inserted here if you later have a privacy-safe example. -->
-<div class="feature-heading">
-<div class="feature-num">2</div>
-<h2>The redesigned One-to-Many makes new matches easier to spot</h2>
-</div>
+<h2 class="feature-heading">The redesigned One-to-Many makes new matches easier to spot</h2>
 <p>The <strong>One-to-Many DNA Comparison</strong> is where many GEDmatch investigations begin. It compares one kit against other kits in the database and produces a match list showing people who share DNA with you.</p>
 <p>The redesigned One-to-Many adds new-match highlighting and time-based sorting. When you return to a kit after several weeks or months, those controls make it much easier to see what has appeared since the last review.</p>
 <p>Recent matches can therefore be reviewed as new evidence instead of disappearing into an old list. In unknown-parentage and brick-wall cases, one new tester can sometimes connect a cluster that previously made little sense.</p>
@@ -356,10 +308,7 @@
 </a>
 <figcaption>The live One-to-Many results make it much easier to sort and compare matches using fields such as total shared DNA, largest segment, testing source and time since upload. Identifying information has been obscured in this example. <span class="screenshot-note">Select the image to view it at full size.</span></figcaption>
 </figure>
-<div class="feature-heading">
-<div class="feature-num">3</div>
-<h2>A searchable tool catalogue replaces menu memorising</h2>
-</div>
+<h2 class="feature-heading">A searchable tool catalogue replaces menu memorising</h2>
 <p>GEDmatch has accumulated a large set of tools over the years, and beginners often know the task they want to perform before they know the name of the GEDmatch tool that performs it.</p>
 <p>The redesign adds a searchable catalogue with categories and descriptions. You can look for matching, segment analysis, clustering or tree work directly, without learning the old dashboard first.</p>
 <p>I think this is particularly important for people who upload their DNA to GEDmatch because someone has told them they should, but then have no idea what to do next. Better descriptions should reduce the gap between uploading a kit and actually using it to answer a genealogy question.</p>
@@ -374,25 +323,16 @@
 </a>
 <figcaption>The Tool Catalog can be searched by task or tool name, with plain-language descriptions that make it much easier to work out which GEDmatch feature you actually need. <span class="screenshot-note">Select the image to view it at full size.</span></figcaption>
 </figure>
-<div class="feature-heading">
-<div class="feature-num">4</div>
-<h2>DNA kits, GEDCOMs and FamilySearch imports are easier to manage together</h2>
-</div>
+<h2 class="feature-heading">DNA kits, GEDCOMs and FamilySearch imports are easier to manage together</h2>
 <p>The new interface centralises the management of <strong>DNA kits, GEDCOM family trees and FamilySearch tree imports</strong>. That may not sound as exciting as a new matching tool, but good data management is what makes a large DNA project sustainable.</p>
 <p>If you manage several tests — your own, parents, grandparents or other relatives — it is easy for a dashboard to become cluttered. Bringing the associated data into a clearer management area should make it easier to see what belongs to whom and which kits have trees or other supporting information attached.</p>
 <p>A match establishes shared DNA. Family trees, records, locations and relationships are what usually reveal why that DNA is shared, so keeping tree information close to the kits is genuinely useful.</p>
-<div class="feature-heading">
-<div class="feature-num">5</div>
-<h2>Folders, column controls and site-wide sorting should make big projects manageable</h2>
-</div>
+<h2 class="feature-heading">Folders, column controls and site-wide sorting should make big projects manageable</h2>
 <p>GEDmatch says the new design uses <strong>folders, column controls, search and sorting</strong> as a site-wide standard. This is one of those changes that becomes more valuable as a project becomes more complicated.</p>
 <p>A researcher dealing with an unknown grandparent, adoption case or difficult paternal line may have dozens of matches under consideration. The ability to organise information consistently is essential if you want to distinguish promising evidence from people you have already investigated and ruled out.</p>
 <p>Folders can also encourage researchers to organise by <em>research question</em> rather than trying to solve everything at once: for example, “maternal grandfather”, “Kentucky Logan line”, “unknown great-grandmother”, or “chromosome 7 cluster”.</p>
 <div class="feature-verdict"><strong>Research tip:</strong> use folders and notes to record conclusions as well as possibilities. Knowing why you ruled a match out can be just as useful six months later as remembering why you saved one.</div>
-<div class="feature-heading">
-<div class="feature-num">6</div>
-<h2>Autosomal and X-DNA comparisons now sit together</h2>
-</div>
+<h2 class="feature-heading">Autosomal and X-DNA comparisons now sit together</h2>
 <p>The new interface includes a <strong>combined One-to-One tool</strong> that can toggle between autosomal DNA and X-DNA rather than requiring researchers to treat them as separate destinations.</p>
 <p>One-to-One comparisons are useful after you have identified a particular match and want to inspect the shared DNA in greater detail. Bringing the two comparison types together should make the workflow more intuitive, particularly for researchers who do not use X-DNA frequently enough to remember where the separate tool is located.</p>
 <p>X-DNA has its own inheritance pattern and should not be interpreted in the same way as ordinary autosomal DNA, but when it is relevant it can help eliminate some ancestral lines from consideration. Making the option easier to reach is therefore a useful interface improvement without changing the underlying genetic analysis.</p>
@@ -402,21 +342,18 @@
 </a>
 <figcaption>The combined One-to-One setup now lets you switch between autosomal DNA and X-DNA in the same tool, while keeping the comparison settings together on one screen. Identifying kit information has been obscured. <span class="screenshot-note">Select the image to view it at full size.</span></figcaption>
 </figure>
-<div class="feature-heading">
-<div class="feature-num">7</div>
-<h2>Optional profiles add context to a kit number</h2>
-</div>
+<h2 class="feature-heading">Optional profiles add context to a kit number</h2>
 <p>GEDmatch is also introducing <strong>optional user profiles</strong>. This is a different kind of improvement: it does not change the DNA comparison itself, but it could make communication between researchers more useful.</p>
 <p>A kit number on its own tells you very little about the research interests of the person who manages it. A profile could potentially give useful context about surnames, locations or genealogy interests and make it easier for two people working on the same family to recognise that connection.</p>
 <p>Because profiles are optional, researchers can decide how much they want to share. As with any genealogy platform, I would avoid publishing information about living relatives or anything you would not be comfortable making visible to other users.</p>
 <h2>A likely workflow for a real research case</h2>
 <p>Taken together, the changes make it easier to move through a research question in a sensible order.</p>
-<div aria-label="Suggested GEDmatch DNA research workflow" class="dna-workflow">
-<div><span>Step 1</span><strong>Run One-to-Many</strong></div>
-<div><span>Step 2</span><strong>Save promising matches</strong></div>
-<div><span>Step 3</span><strong>Compare kits in detail</strong></div>
-<div><span>Step 4</span><strong>Organise the evidence</strong></div>
-</div>
+<ol aria-label="Suggested GEDmatch DNA research workflow" class="dna-workflow" role="list">
+<li><strong>Run One-to-Many</strong></li>
+<li><strong>Save promising matches</strong></li>
+<li><strong>Compare kits in detail</strong></li>
+<li><strong>Organise the evidence</strong></li>
+</ol>
 <p>I would start with One-to-Many and identify the matches most likely to answer the question. I would then add the relevant kits to My Clipboard, run the appropriate One-to-One or multi-kit comparisons, and use folders, notes and sorting to keep the evidence organised.</p>
 <p>The sequence becomes straightforward: find a useful match, investigate it, compare the relevant group and record what you learned before moving on.</p>
 <div class="guide-banner">

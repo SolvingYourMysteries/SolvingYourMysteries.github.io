@@ -42,9 +42,9 @@
 .irish-guide .irish-flow div { text-align: center; padding: 1.1rem .45rem; background: var(--parchment); }
 .irish-guide .irish-flow span { display: block; font-family: var(--font-ui); font-size: .63rem; text-transform: uppercase; letter-spacing: .1em; color: var(--sepia); margin-bottom: .35rem; }
 .irish-guide .irish-flow strong { font-family: var(--font-display); font-size: 1rem; }
-.irish-guide .irish-steps { counter-reset: irish-step; gap: 1.2rem; margin: 1.75rem 0; }
-.irish-guide .irish-steps > li { counter-increment: irish-step; padding: 1.3rem 1.3rem 1.3rem 4rem; background: var(--parchment); border: 1px solid var(--border); }
-.irish-guide .irish-steps > li::before { content: counter(irish-step, decimal-leading-zero); top: 1.35rem; left: 1.15rem; font-family: var(--font-display); font-size: 1.2rem; color: var(--sepia); }
+.irish-guide .irish-steps { gap: 1.2rem; margin: 1.75rem 0; }
+.irish-guide .irish-steps > li { padding: 1.3rem; background: var(--parchment); border: 1px solid var(--border); }
+.irish-guide .irish-steps > li::before { content: none; }
 .irish-guide .irish-steps h3 { margin: 0 0 .65rem; font-size: 1.25rem; }
 .irish-guide .irish-steps p:last-child { margin: 0; }
 .irish-guide .record-details { border-top: 1px solid var(--border-strong); margin-top: 1.75rem; }
@@ -98,8 +98,7 @@
   .irish-guide .guide-table { font-size: .96rem; }
   .irish-guide .guide-table th, .irish-guide .guide-table td { padding: .7rem .55rem; overflow-wrap: anywhere; }
   .irish-guide .guide-table thead th { font-size: .7rem; }
-  .irish-guide .irish-steps > li { padding: 1.15rem 1.05rem 1.15rem 3.25rem; }
-  .irish-guide .irish-steps > li::before { left: .85rem; top: 1.2rem; font-size: 1.1rem; }
+  .irish-guide .irish-steps > li { padding: 1.15rem 1.05rem; }
 }
 @media print {
   .irish-guide .sidebar-card, .irish-guide .guide-contents, .irish-guide .guide-cta-inline { display: none; }

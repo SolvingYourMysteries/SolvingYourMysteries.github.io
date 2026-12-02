@@ -614,6 +614,7 @@ iframe { display: block; }
 .service-card-package:hover .service-card-link {
   color: var(--ink);
 }
+.process .services-grid { list-style: none; }
 .services-preview-cta { text-align: center; }
 
 /* ---- REVIEWS ---------------------------------------------- */
@@ -1035,25 +1036,8 @@ iframe { display: block; }
   padding: 6rem 0;
   background: var(--cream);
 }
-.service-detail-item {
-  display: grid;
-  grid-template-columns: 80px 1fr;
-  gap: 3rem;
-  padding: 5rem 0;
-}
-.service-detail-item.reverse .service-detail-content {
-  padding-left: 4rem;
-}
-.service-detail-number {
-  font-family: var(--font-display);
-  font-size: 5rem;
-  font-weight: 700;
-  color: var(--parchment-dark);
-  line-height: 1;
-  padding-top: 0.5rem;
-  user-select: none;
-}
-.service-detail-content { padding-right: 4rem; }
+.service-detail-item { padding: 5rem 0; }
+.service-detail-content { max-width: 64rem; }
 .service-detail-header {
   display: flex;
   align-items: center;
@@ -1240,19 +1224,6 @@ iframe { display: block; }
   max-width: 260px;
   text-align: center;
   padding: 2rem 1.5rem;
-}
-.process-step-num {
-  width: 56px; height: 56px;
-  border-radius: 50%;
-  background: var(--ink);
-  color: var(--cream);
-  font-family: var(--font-display);
-  font-size: 1.5rem;
-  font-weight: 600;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  margin: 0 auto 1.5rem;
 }
 .process-step h3 {
   font-family: var(--font-display);
@@ -1730,10 +1701,6 @@ iframe { display: block; }
   .credentials-inner { grid-template-columns: 1fr; gap: 3rem; }
   .footer-inner { grid-template-columns: 1fr; gap: 2.5rem; }
   .footer-base { flex-direction: column; text-align: center; }
-  .service-detail-item { grid-template-columns: 1fr; gap: 0; }
-  .service-detail-item .service-detail-number { display: none; }
-  .service-detail-item.reverse .service-detail-content { padding-left: 0; }
-  .service-detail-content { padding-right: 0; }
   .service-detail-header { flex-direction: column; align-items: flex-start; gap: 0.5rem; }
   .service-detail-line { display: none; }
   .process-steps { flex-direction: column; }
@@ -2091,14 +2058,8 @@ iframe { display: block; }
   color: var(--ink-soft);
   line-height: 1.7;
 }
-.pricing-stage-steps {
-  display: flex;
-  flex-direction: column;
-}
+.pricing-stage-steps { list-style: none; }
 .pricing-stage-step {
-  display: grid;
-  grid-template-columns: 3.5rem minmax(0, 1fr);
-  gap: 1rem;
   padding: 1.25rem 0;
   border-bottom: 1px solid var(--border);
 }
@@ -2106,12 +2067,6 @@ iframe { display: block; }
 .pricing-stage-step:last-child {
   padding-bottom: 0;
   border-bottom: 0;
-}
-.pricing-stage-number {
-  font-family: var(--font-display);
-  font-size: 1.4rem;
-  font-style: italic;
-  color: var(--sepia-light);
 }
 .pricing-stage-step strong,
 .pricing-guide-item strong {
@@ -2605,10 +2560,6 @@ body {
     min-height: 0;
   }
 
-  .pricing-stage-step {
-    grid-template-columns: 2.5rem minmax(0, 1fr);
-  }
-
   .regional-feature-panel,
   .sidebar-card,
   .callout,
@@ -2693,14 +2644,14 @@ body {
   right: -1.5rem;
   bottom: 2rem;
   z-index: 3;
-  background: var(--sepia);
+  background: var(--ink-soft);
   color: var(--cream);
   padding: 0.7rem 1.2rem;
 }
 
 .home-case-study-image-label span {
   font-family: var(--font-ui);
-  font-size: 0.65rem;
+  font-size: 0.75rem;
   font-weight: 500;
   letter-spacing: 0.16em;
   text-transform: uppercase;
@@ -2909,30 +2860,17 @@ body {
 }
 
 .prose ol.numbered-steps {
-  counter-reset: research-step;
-  gap: 1rem;
+  list-style: decimal;
+  padding-inline-start: 1.5rem;
+  gap: 0.75rem;
 }
 
 .prose ol.numbered-steps li {
-  counter-increment: research-step;
-  padding-left: 3.25rem;
-  min-height: 2.4rem;
+  display: list-item;
+  padding-inline-start: 0.25rem;
 }
 
-.prose ol.numbered-steps li::before {
-  content: counter(research-step);
-  width: 2.15rem;
-  height: 2.15rem;
-  display: grid;
-  place-items: center;
-  top: 0.05rem;
-  border-radius: 50%;
-  background: var(--ink);
-  color: var(--cream);
-  font-family: var(--font-ui);
-  font-size: 0.75rem;
-  font-weight: 500;
-}
+.prose ol.numbered-steps li::before { content: none; }
 
 @media (max-width: 900px) {
   .research-path-grid {

@@ -89,23 +89,8 @@
     }
 
     .not-found-theory {
-      display: grid;
-      grid-template-columns: 42px minmax(0, 1fr);
-      gap: 1rem;
       padding: 1.15rem 0;
       border-bottom: 1px solid var(--border);
-    }
-
-    .not-found-theory span {
-      width: 34px;
-      height: 34px;
-      display: grid;
-      place-items: center;
-      border: 1px solid var(--border-strong);
-      border-radius: 50%;
-      font-family: var(--font-ui);
-      font-size: 0.7rem;
-      color: var(--sepia);
     }
 
     .not-found-theory p {
@@ -274,24 +259,20 @@
           <h2>Every good mystery needs a few theories.</h2>
           <p>The link you followed may be old, mistyped or pointing to a page that has moved. In true genealogy fashion, there are several perfectly plausible explanations.</p>
 
-          <div class="not-found-theories" aria-label="Possible reasons the page could not be found">
-            <div class="not-found-theory">
-              <span>01</span>
+          <ul class="not-found-theories" aria-label="Possible reasons the page could not be found" role="list">
+            <li class="not-found-theory">
               <p><strong>It changed its surname.</strong> Apparently websites can be just as unhelpful as ancestors.</p>
-            </div>
-            <div class="not-found-theory">
-              <span>02</span>
+            </li>
+            <li class="not-found-theory">
               <p><strong>It moved across a boundary.</strong> Try explaining that to a search engine using an 1841 county map.</p>
-            </div>
-            <div class="not-found-theory">
-              <span>03</span>
+            </li>
+            <li class="not-found-theory">
               <p><strong>The record keeper got creative.</strong> One letter out, six letters in. You know how it goes.</p>
-            </div>
-            <div class="not-found-theory">
-              <span>04</span>
+            </li>
+            <li class="not-found-theory">
               <p><strong>The link is simply wrong.</strong> Less romantic, but considerably more likely.</p>
-            </div>
-          </div>
+            </li>
+          </ul>
 
           <div class="not-found-actions">
             <a class="btn btn-primary" href="/">Return Home</a>

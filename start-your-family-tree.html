@@ -163,52 +163,20 @@
       font-size: 1.35rem;
     }
 
-    .guide-contents ol {
+    .guide-contents ul {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 0.45rem 1.5rem;
       margin: 0;
-      counter-reset: guide-contents;
-    }
-
-    .guide-contents li {
-      padding-left: 1.65rem;
-      counter-increment: guide-contents;
-    }
-
-    .guide-contents li::before {
-      content: counter(guide-contents) '.';
-      font-family: var(--font-ui);
-      font-size: 0.72rem;
-      font-weight: 500;
-      color: var(--sepia);
     }
 
     .guide-contents a { text-decoration: none; }
     .guide-contents a:hover { text-decoration: underline; }
 
-    .guide-step-heading {
-      display: grid;
-      grid-template-columns: 52px minmax(0, 1fr);
-      gap: 1rem;
-      align-items: center;
-      margin-top: 3.7rem;
+    .beginner-guide .guide-step-heading {
+      margin: 3.7rem 0 1rem;
       scroll-margin-top: 100px;
     }
-
-    .guide-step-number {
-      width: 48px;
-      height: 48px;
-      display: grid;
-      place-items: center;
-      background: var(--ink);
-      color: var(--gold-light);
-      font-family: var(--font-display);
-      font-size: 1.2rem;
-      font-weight: 600;
-    }
-
-    .beginner-guide .guide-step-heading h2 { margin: 0; }
 
     .starter-facts-grid,
     .database-grid,
@@ -500,7 +468,7 @@
     }
 
     @media (max-width: 760px) {
-      .guide-contents ol,
+      .guide-contents ul,
       .starter-facts-grid,
       .database-grid,
       .next-path-grid,
@@ -510,8 +478,6 @@
       .document-checklist,
       .evidence-checklist { columns: 1; }
 
-      .guide-step-heading { grid-template-columns: 44px minmax(0, 1fr); }
-      .guide-step-number { width: 42px; height: 42px; }
       .guide-photo {
         float: none;
         width: min(260px, 78%);
@@ -567,7 +533,7 @@
 </div>
 <nav aria-label="Guide contents" class="guide-contents">
 <h2>In this guide</h2>
-<ol>
+<ul role="list">
 <li><a href="#start-with-what-you-know">Start with what you know</a></li>
 <li><a href="#ask-your-family">Ask your family</a></li>
 <li><a href="#gather-family-documents">Gather family documents</a></li>
@@ -578,7 +544,7 @@
 <li><a href="#keep-a-research-log">Keep a research log</a></li>
 <li><a href="#avoid-beginner-mistakes">Avoid common mistakes</a></li>
 <li><a href="#choose-your-next-step">Choose one next step</a></li>
-</ol>
+</ul>
 </nav>
 <!-- OPTIONAL IMAGE SLOT 1
              Suggested file: img/how-to-start-a-family-tree.jpg
@@ -586,10 +552,7 @@
              Suggested alt: "Family tree notes, old photographs and civil certificates arranged on a table"
              Good placement: immediately after the contents box. -->
 <section aria-labelledby="start-with-what-you-know">
-<div class="guide-step-heading" id="start-with-what-you-know">
-<div class="guide-step-number">1</div>
-<h2>Start with what you know</h2>
-</div>
+<h2 class="guide-step-heading" id="start-with-what-you-know">Start with what you know</h2>
 <p>Write down the names, dates, places and relationships you know for yourself, your parents and grandparents. Add aunts, uncles and great-grandparents if they are familiar. Approximate dates and uncertain spellings are still worth recording; label them as estimates so you remember which details need checking.</p>
 <p>Include maiden names, middle names, nicknames and previous married names. A place can be as broad as a country or as specific as a street, farm, parish or cemetery. The smaller and more accurate the place, the easier it will be to distinguish your relative from someone with the same name.</p>
 <div aria-label="Facts to record for each relative" class="starter-facts-grid">
@@ -605,10 +568,7 @@
 <div class="callout"><strong>Protect living relatives:</strong> keep exact birth dates, addresses and other private information about living people out of public trees unless they have given permission.</div>
 </section>
 <section aria-labelledby="ask-your-family">
-<div class="guide-step-heading" id="ask-your-family">
-<div class="guide-step-number">2</div>
-<h2>Ask relatives what they remember</h2>
-</div>
+<h2 class="guide-step-heading" id="ask-your-family">Ask relatives what they remember</h2>
 <figure class="guide-photo">
 <a href="img/family-history-interview.jpg" rel="noopener" target="_blank">
 <img alt="Two people reviewing family-history information together on a laptop at a table" decoding="async" height="2048" loading="lazy" src="img/family-history-interview.jpg" width="1536"/>
@@ -634,10 +594,7 @@
 </div>
 </section>
 <section aria-labelledby="gather-family-documents">
-<div class="guide-step-heading" id="gather-family-documents">
-<div class="guide-step-number">3</div>
-<h2>Gather family documents, photographs and keepsakes</h2>
-</div>
+<h2 class="guide-step-heading" id="gather-family-documents">Gather family documents, photographs and keepsakes</h2>
 <figure class="guide-photo">
 <a href="img/family-documents-and-photographs.jpg" rel="noopener" target="_blank">
 <img alt="A woman reviewing printed family-history documents beside a laptop" decoding="async" height="2048" loading="lazy" src="img/family-documents-and-photographs.jpg" width="1536"/>
@@ -659,10 +616,7 @@
 <div class="callout"><strong>One document can create several searches.</strong> A marriage certificate may provide fathers' names and occupations; an obituary may reveal married surnames; a photograph's address may lead to a census, directory or electoral register.</div>
 </section>
 <section aria-labelledby="create-a-working-tree">
-<div class="guide-step-heading" id="create-a-working-tree">
-<div class="guide-step-number">4</div>
-<h2>Create a simple working tree</h2>
-</div>
+<h2 class="guide-step-heading" id="create-a-working-tree">Create a simple working tree</h2>
 <p>You can begin on paper, in a spreadsheet, in desktop genealogy software or on an online family-tree platform. The tool matters less than keeping each person distinct, showing relationships clearly and recording where each fact came from.</p>
 <p>Treat the first version as a working tree. Use words such as “about”, “possibly” or “reported by” for details that still need checking, and keep approximate dates approximate even if a website offers a box for an exact day.</p>
 <div aria-label="Starter family tree worksheet" class="guide-table-wrap" role="region" tabindex="0">
@@ -678,10 +632,7 @@
 <p>When you are ready to organise a larger tree, my <a href="family-tree-research.html">family tree research service</a> explains how I build and review trees using verifiable records and source citations.</p>
 </section>
 <section aria-labelledby="search-genealogy-records">
-<div class="guide-step-heading" id="search-genealogy-records">
-<div class="guide-step-number">5</div>
-<h2>Search genealogy records one person at a time</h2>
-</div>
+<h2 class="guide-step-heading" id="search-genealogy-records">Search genealogy records one person at a time</h2>
 <p>Choose a parent or grandparent whose identity you already know and search for one event or household. Enter a name, an approximate year and a place. Add a spouse, parent or child if the name is common. Search results should help you test the information in your working tree — not simply give you more names to collect.</p>
 <div class="database-grid">
 <div class="database-card">
@@ -719,10 +670,7 @@
 </div>
 </section>
 <section aria-labelledby="test-every-connection">
-<div class="guide-step-heading" id="test-every-connection">
-<div class="guide-step-number">6</div>
-<h2>Use records to test every connection</h2>
-</div>
+<h2 class="guide-step-heading" id="test-every-connection">Use records to test every connection</h2>
 <p>A record can support your family information, contradict it or reveal that two similar people have been confused. Before attaching it, ask why it belongs to your relative and whether it fits the rest of the evidence.</p>
 <ul class="evidence-checklist">
 <li>Does the age fit other records?</li>
@@ -748,10 +696,7 @@
 <p>Online trees can point you towards possible relatives, photographs and new research leads. Check the records behind every connection, especially when the same unsourced relationship appears in many trees. My <a href="hiring-a-professional-genealogist.html">guide to hiring a professional genealogist</a> explains what to look for in sourced research.</p>
 </section>
 <section aria-labelledby="build-sideways">
-<div class="guide-step-heading" id="build-sideways">
-<div class="guide-step-number">7</div>
-<h2>Build sideways as well as backwards</h2>
-</div>
+<h2 class="guide-step-heading" id="build-sideways">Build sideways as well as backwards</h2>
 <p>When a direct ancestor is difficult to identify, research their siblings, spouses, children, witnesses, neighbours and other people at the same address. A sibling's marriage or death record may name parents more clearly. A witness may turn out to be a married sister. Several relatives moving to the same town may reveal the family's place of origin.</p>
 <p>This wider network is also one of the best ways to avoid attaching the wrong same-name person. It turns the tree from a chain of isolated names into a group of connected people whose lives can be compared.</p>
 <h3>Let the place guide the next record</h3>
@@ -765,10 +710,7 @@
 </div>
 </section>
 <section aria-labelledby="keep-a-research-log">
-<div class="guide-step-heading" id="keep-a-research-log">
-<div class="guide-step-number">8</div>
-<h2>Keep a research log from the beginning</h2>
-</div>
+<h2 class="guide-step-heading" id="keep-a-research-log">Keep a research log from the beginning</h2>
 <p>A simple log prevents you from repeating the same search and helps you understand why a conclusion was reached. It also makes a negative search useful: knowing that you checked a particular collection, date range and spelling can shape the next search.</p>
 <div aria-label="Genealogy research log example" class="guide-table-wrap" role="region" tabindex="0">
 <table class="guide-table">
@@ -782,10 +724,7 @@
 <p>Save images with meaningful filenames and keep a backup somewhere separate from your computer. Record enough information that you — or another researcher — could find the same record again.</p>
 </section>
 <section aria-labelledby="avoid-beginner-mistakes">
-<div class="guide-step-heading" id="avoid-beginner-mistakes">
-<div class="guide-step-number">9</div>
-<h2>Six habits that prevent problems later</h2>
-</div>
+<h2 class="guide-step-heading" id="avoid-beginner-mistakes">Six habits that prevent problems later</h2>
 <div class="mistake-grid">
 <div class="mistake-card"><span class="mistake-label">Do not</span><h3>Copy a whole online tree</h3><p>Use it to generate questions, then verify each parent-child relationship yourself.</p></div>
 <div class="mistake-card"><span class="mistake-label">Do not</span><h3>Match on a name alone</h3><p>Compare ages, places, relatives, occupations and addresses before deciding.</p></div>
@@ -796,10 +735,7 @@
 </div>
 </section>
 <section aria-labelledby="choose-your-next-step">
-<div class="guide-step-heading" id="choose-your-next-step">
-<div class="guide-step-number">10</div>
-<h2>Give yourself one next job</h2>
-</div>
+<h2 class="guide-step-heading" id="choose-your-next-step">Give yourself one next job</h2>
 <p>A whole family can lead in dozens of directions at once. Pick one small target—confirm a grandparent’s parents, identify one marriage, or resolve one conflicting birthplace—and finish that piece before choosing the next.</p>
 <div class="next-path-grid">
 <div class="next-path-card"><p class="panel-kicker">Continue yourself</p><h3>Confirm one grandparent</h3><p>Find a birth, marriage, census or parish record that connects them to their parents.</p></div>
