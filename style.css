@@ -608,6 +608,12 @@ iframe { display: block; }
   color: var(--gold);
   letter-spacing: 0.15em;
 }
+.service-card-package .service-card-link {
+  color: var(--ink-soft);
+}
+.service-card-package:hover .service-card-link {
+  color: var(--ink);
+}
 .services-preview-cta { text-align: center; }
 
 /* ---- REVIEWS ---------------------------------------------- */
@@ -2037,6 +2043,17 @@ iframe { display: block; }
 .pricing-card-featured .pricing-rate-unit {
   color: rgba(245,240,232,0.58);
 }
+.pricing-card-package .pricing-rate-unit {
+  font-size: 0.75rem;
+  color: var(--ink-soft);
+}
+.pricing-card-package .pricing-hours {
+  color: var(--ink-soft);
+}
+.pricing-card-package .pricing-btn:hover {
+  background: var(--ink-soft);
+  border-color: var(--ink-soft);
+}
 .pricing-stage {
   display: grid;
   grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
@@ -2199,6 +2216,22 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
 .prose li::before { content: '–'; position: absolute; left: 0; color: var(--sepia); }
 .prose a { color: var(--sepia); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
 .prose a:hover { color: var(--gold); }
+a.family-tree-package-link {
+  color: var(--ink-soft);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+a.family-tree-package-link:hover {
+  color: var(--ink);
+}
+.prose a.package-enquiry {
+  color: var(--cream);
+  text-decoration: none;
+}
+.prose a.package-enquiry:hover {
+  background: var(--ink-soft);
+  border-color: var(--ink-soft);
+}
 .callout { margin: 2rem 0; font-style: italic; color: var(--ink-soft); }
 .callout > .icon:first-child { margin-right: var(--icon-gap); font-style: normal; }
 
